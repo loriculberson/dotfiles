@@ -17,7 +17,7 @@ ZSH_THEME="kolo"
 plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
-source ~/.zsh/terminal-greeting.sh
+# source ~/.zsh/terminal-greeting.sh
 ~/.zsh/hello.js
 
 #echo "Good morning sunshine!"
@@ -32,40 +32,40 @@ function parse_git_branch {
     fi
   }
 
-  function prompt_segment {
+  # function prompt_segment {
     # for colours: http://en.wikipedia.org/wiki/ANSI_escape_code#Colors
     # change the 37 to change the foreground
     # change the 45 to change the background
-    if [[ ! -z "$1" ]]; then
-      echo "\[\033[${2:-37};45m\]${1}\[\033[0m\]"
-    fi
-  }
+  #   if [[ ! -z "$1" ]]; then
+  #     echo "\[\033[${2:-37};45m\]${1}\[\033[0m\]"
+  #   fi
+  # }
 
-  function build_mah_prompt {
+  # function build_mah_prompt {
     # time
-    ps1="$(prompt_segment " \@ ")"
+    # ps1="$(prompt_segment " \@ ")"
 
     # cwd
-    ps1="${ps1} $(prompt_segment " \w ")"
+    # ps1="${ps1} $(prompt_segment " \w ")"
 
     # git branch
-    git_branch=`parse_git_branch`
-    if [[ ! -z "$git_branch" ]]
-    then
-      ps1="${ps1} $(prompt_segment " $git_branch " 32)"
-    fi
+    # git_branch=`parse_git_branch`
+    # if [[ ! -z "$git_branch" ]]
+    # then
+    #   ps1="${ps1} $(prompt_segment " $git_branch " 32)"
+    # fi
 
     #terminal icon
-    ps1="${ps1}\n✪ "
+  #   ps1="${ps1}\n✪ "
 
-    echo "$ps1"
-  }
+  #   echo "$ps1"
+  # }
 
-  function set_prompt {
-    PS1=$(build_mah_prompt)
-  }
+  # function set_prompt {
+  #   PS1=$(build_mah_prompt)
+  # }
 
-  PROMPT_COMMAND='set_prompt'
+  # PROMPT_COMMAND='set_prompt'
   #PS1=$(build_mah_prompt)
 
 # Git aliases
@@ -80,11 +80,11 @@ alias gr="git remote -v"
 # file navigation
 alias c="clear"
 
-alias tri="cd ~/trilogy/092020-nw/nu-chi-fsf-pt-09-2020-u-c/ && ls -l"
+alias tri="cd ~/coding/trilogy/NU-VIRT-FSF-PT-03-2024-U-LOLC/ && ls -l"
 alias dot="cd ~/dotfiles && ls -l"
 
-# spackle
-alias sp="spackler build -p . -d"
+# PSQL login
+alias psql="psql -d postgres -U postgres"
 
 # export NVM_DIR="$HOME/.nvm"
 # This loads nvm
@@ -94,7 +94,10 @@ alias sp="spackler build -p . -d"
 # [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" 
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
+# RUBY 
+# export PATH="$PATH:$HOME/.rvm/bin"
+
+eval "$($HOME/.local/bin/mise activate zsh)"
 
 export GOPATH="${HOME}/go"
 # export GOROOT="$(brew --prefix golang)/libexec"
@@ -102,8 +105,10 @@ export GOPATH="${HOME}/go"
 # Add Visual Studio Code (code)
 export PATH=$PATH:/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin:~/bin
 
-# Setting PATH for Python 3.6
-export PATH="/Library/Frameworks/Python.framework/Versions/3.6/bin:${PATH}"
+# Setting PATH for Python 3.x
+export PATH="/Library/Frameworks/Python.framework/Versions/3.12/bin:${PATH}"
+# Python alias
+alias python="/usr/bin/python3"
 
 # Java PATH
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_251.jdk/Contents/Home/
@@ -111,23 +116,15 @@ export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_251.jdk/Contents/Hom
 # MySQL PATH
 # export PATH="/usr/local/mysql/bin:$PATH"
 
+# Postgres
+export PATH="/Library/PostgreSQL/16/bin:${PATH}"
 
 # Port Stuff
 show-port() { echo "$(lsof -i :$1)"; }
 free-port() { kill "$(lsof -t -i :$1)"; }
 kill-port() { kill -kill "$(lsof -t -i :$1)"; }
 
-# Preferred editor for local and remote sessions
-if [[ -f ~/.zshrc.work ]]; then
-  source ~/.zshrc.work
+# export PATH="/usr/local/opt/sqlite/bin:$PATH"
 
-export PATH="/usr/local/opt/sqlite/bin:$PATH"
-source /Users/lxc3def/google-cloud-sdk/path.zsh.inc
-source /Users/lxc3def/google-cloud-sdk/completion.zsh.inc
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/lxc3def/n/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/lxc3def/n/google-cloud-sdk/path.zsh.inc'; fi
 
-# The next line enables shell command completion for gcloud.
-if [ -f '/Users/lxc3def/n/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/lxc3def/n/google-cloud-sdk/completion.zsh.inc'; fi
-fi
