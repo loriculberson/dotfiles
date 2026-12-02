@@ -17,7 +17,6 @@ ZSH_THEME="kolo"
 plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
-# source ~/.zsh/terminal-greeting.sh
 ~/.zsh/hello.js
 
 #echo "Good morning sunshine!"
